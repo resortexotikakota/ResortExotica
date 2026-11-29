@@ -16,7 +16,7 @@ import {
   type MealPlanKey,
   type RoomCategoryKey,
 } from "@/lib/constants";
-import { calculateEventEstimate, calculateNights, calculateRoomTotal } from "@/lib/booking";
+import { calculateEventEstimate, calculateNights, calculateRoomPriceBreakdown } from "@/lib/booking";
 
 type TabType = "room" | "event" | "table";
 
@@ -119,7 +119,7 @@ function BookingEngineInner() {
   }, [checkIn, checkOut, eventDate, diningDate, timeSlot, selectedTable]);
 
   const nights = Math.max(1, calculateNights(new Date(checkIn), new Date(checkOut)));
-  const roomTotal = calculateRoomTotal(category, nights, mealPlan, roomsCount, addOns);
+  const roomBreakdown = calculateRoomPriceBreakdown(category, nights, mealPlan, roomsCount, addOns);
   const eventEstimate = calculateEventEstimate(packageTier, eventGuests, roomsBlocked);
 
   const toggleAddon = (id: string) => {
@@ -511,10 +511,18 @@ function BookingEngineInner() {
                   <div className="text-xs text-[#fbf8f3]/75">
                     {nights} night(s) · {MEAL_PLAN_RATES[mealPlan].label}
                   </div>
-                  <div className="border-t border-white/15 pt-3">
-                    <div className="text-xs text-[#fbf8f3]/70">Total Payable</div>
+                  <div className="space-y-1.5 border-t border-white/15 pt-3 text-xs">
+                    <div className="flex justify-between text-[#fbf8f3]/75">
+                      <span>Subtotal</span>
+                      <span>₹{roomBreakdown.subtotal.toLocaleString("en-IN")}</span>
+                    </div>
+                    <div className="flex justify-between text-[#fbf8f3]/75">
+                      <span>GST (12%)</span>
+                      <span>₹{roomBreakdown.gstAmount.toLocaleString("en-IN")}</span>
+                    </div>
+                    <div className="pt-1 text-[#fbf8f3]/70">Grand Total (incl. GST)</div>
                     <div className="font-serif-display text-3xl font-bold text-white">
-                      ₹{roomTotal.toLocaleString("en-IN")}
+                      ₹{roomBreakdown.total.toLocaleString("en-IN")}
                     </div>
                   </div>
                 </div>
@@ -619,7 +627,7 @@ function BookingEngineInner() {
                     <input
                       type="number"
                       min={0}
-                      max={45}
+                      max={50}
                       value={roomsBlocked}
                       onChange={(e) => setRoomsBlocked(Number(e.target.value))}
                       className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm"

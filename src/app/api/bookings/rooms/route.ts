@@ -7,6 +7,7 @@ import {
   hasDateOverlap,
 } from "@/lib/booking";
 import { ROOM_CATEGORIES, type MealPlanKey, type RoomCategoryKey } from "@/lib/constants";
+import { notifyOwner } from "@/lib/notify";
 
 export async function POST(req: NextRequest) {
   try {
@@ -113,6 +114,15 @@ export async function POST(req: NextRequest) {
           rooms: { include: { room: true } },
         },
       });
+    });
+
+    void notifyOwner("NEW_ROOM_BOOKING", {
+      referenceCode: booking.referenceCode,
+      guestName: booking.guestName,
+      guestPhone: booking.guestPhone,
+      category: booking.category,
+      roomsCount: booking.roomsCount,
+      totalAmount: booking.totalAmount,
     });
 
     return NextResponse.json({ booking }, { status: 201 });

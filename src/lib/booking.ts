@@ -17,13 +17,15 @@ export function calculateNights(checkIn: Date, checkOut: Date): number {
   return Math.round((checkOut.getTime() - checkIn.getTime()) / msPerDay);
 }
 
-export function calculateRoomTotal(
+export const ROOM_GST_RATE = 0.12;
+
+export function calculateRoomPriceBreakdown(
   category: RoomCategoryKey,
   nights: number,
   mealPlan: MealPlanKey,
   roomsCount: number,
   addOnIds: string[] = []
-): number {
+): { subtotal: number; gstRate: number; gstAmount: number; total: number } {
   const safeNights = Math.max(1, nights);
   const safeRooms = Math.max(1, roomsCount);
   const roomRate = ROOM_CATEGORIES[category].pricePerNight;
@@ -35,7 +37,24 @@ export function calculateRoomTotal(
     return sum + (found ? found.price : 0);
   }, 0);
 
-  return base + addOnTotal;
+  const subtotal = base + addOnTotal;
+  const gstAmount = Math.round(subtotal * ROOM_GST_RATE);
+  return {
+    subtotal,
+    gstRate: ROOM_GST_RATE,
+    gstAmount,
+    total: subtotal + gstAmount,
+  };
+}
+
+export function calculateRoomTotal(
+  category: RoomCategoryKey,
+  nights: number,
+  mealPlan: MealPlanKey,
+  roomsCount: number,
+  addOnIds: string[] = []
+): number {
+  return calculateRoomPriceBreakdown(category, nights, mealPlan, roomsCount, addOnIds).total;
 }
 
 export function calculateEventEstimate(

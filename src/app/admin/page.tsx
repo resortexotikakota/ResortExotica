@@ -104,6 +104,14 @@ export default function AdminPage() {
     loadOverview();
   }, [loadOverview]);
 
+  useEffect(() => {
+    if (!authenticated) return;
+    const timer = setInterval(() => {
+      loadOverview();
+    }, 15000);
+    return () => clearInterval(timer);
+  }, [authenticated, loadOverview]);
+
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError(null);
@@ -275,7 +283,7 @@ export default function AdminPage() {
               ))}
             </div>
 
-            {/* 45-Room Live Grid */}
+            {/* 50-Room Live Grid */}
             {activeTab === "rooms" && (
               <div className="mt-6 rounded-3xl border border-[#d4a359]/30 bg-white p-6">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

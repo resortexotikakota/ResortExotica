@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   calculateEventEstimate,
   calculateNights,
+  calculateRoomPriceBreakdown,
   calculateRoomTotal,
   hasDateOverlap,
 } from "../booking";
@@ -20,12 +21,15 @@ describe("booking utilities", () => {
     expect(hasDateOverlap(dec1, dec3, dec2, dec5)).toBe(true);
   });
 
-  it("calculates room total with meal plan, multiple rooms, and add-ons", () => {
+  it("calculates room total with meal plan, multiple rooms, add-ons, and 12% GST", () => {
     const nights = calculateNights(new Date("2026-12-10"), new Date("2026-12-12"));
     expect(nights).toBe(2);
-    // DELUXE (1200) + BREAKFAST (550) = 1750 * 2 nights * 2 rooms = 7000 + 450 pickup = 7450
-    const total = calculateRoomTotal("DELUXE", nights, "BREAKFAST", 2, ["KOTA_PICKUP"]);
-    expect(total).toBe(7450);
+    // DELUXE (1200) + BREAKFAST (550) = 1750 * 2 nights * 2 rooms = 7000 + 450 pickup = 7450 subtotal + 12% GST (894) = 8344
+    const breakdown = calculateRoomPriceBreakdown("DELUXE", nights, "BREAKFAST", 2, ["KOTA_PICKUP"]);
+    expect(breakdown.subtotal).toBe(7450);
+    expect(breakdown.gstAmount).toBe(894);
+    expect(breakdown.total).toBe(8344);
+    expect(calculateRoomTotal("DELUXE", nights, "BREAKFAST", 2, ["KOTA_PICKUP"])).toBe(8344);
   });
 
   it("calculates marriage garden event estimate", () => {
