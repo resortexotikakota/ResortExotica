@@ -14,6 +14,12 @@ const ROOM_IMAGES: Record<RoomCategoryKey, string> = {
   FAMILY: "/images/real/suite-room-1.jpeg",
 };
 
+const ROOM_BADGES: Record<RoomCategoryKey, string> = {
+  DELUXE: "Best Value",
+  BALCONY: "Most Popular",
+  FAMILY: "Signature Suite",
+};
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#fbf8f3]">
@@ -120,14 +126,20 @@ export default function HomePage() {
               return (
                 <div
                   key={key}
-                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-white shadow-sm"
+                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div>
-                    <img
-                      src={ROOM_IMAGES[key]}
-                      alt={room.label}
-                      className="h-44 w-full object-cover"
-                    />
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0f2e24]">
+                      <img
+                        src={ROOM_IMAGES[key]}
+                        alt={room.label}
+                        className="h-full w-full object-cover brightness-[1.04] contrast-[1.06] saturate-[1.10] transition duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                      <span className="absolute left-3 top-3 rounded-full bg-[#d4a359] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f2e24] shadow">
+                        {ROOM_BADGES[key]}
+                      </span>
+                    </div>
                     <div className="p-6 pb-0">
                     <div className="flex items-center justify-between">
                       <span className="rounded-full bg-[#f4efe6] px-3 py-1 text-xs font-semibold text-[#0f2e24]">
