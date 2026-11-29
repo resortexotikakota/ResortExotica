@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Room {
+  id            Int           @id @default(autoincrement())
+  roomNumber    String        @unique
+  floor         Int
+  category      String        // DELUXE | BALCONY | FAMILY
+  pricePerNight Int
+  status        String        @default("CLEAN") // CLEAN | OCCUPIED | DIRTY | MAINTENANCE
+  allocations   BookingRoom[]
+}
+
+model RoomBooking {
+  id            Int           @id @default(autoincrement())
+  referenceCode String        @unique
+  guestName     String
+  guestPhone    String
+  guestEmail    String?
+  category      String        // DELUXE | BALCONY | FAMILY
+  roomsCount    Int           @default(1)
+  checkIn       DateTime
+  checkOut      DateTime
+  guestsCount   Int
+  mealPlan      String        @default("ROOM_ONLY") // ROOM_ONLY | BREAKFAST | FULL_BOARD
+  addOns        String        @default("[]") // JSON string of add-on IDs
+  totalAmount   Int
+  depositAmount Int           @default(0)
+  status        String        @default("CONFIRMED") // PENDING | CONFIRMED | CHECKED_IN | CHECKED_OUT | CANCELLED
+  eventBookingId Int?
+  eventBooking  EventBooking? @relation(fields: [eventBookingId], references: [id])
+  rooms         BookingRoom[]
+  createdAt     DateTime      @default(now())
+}
+
+model BookingRoom {
+  id            Int         @id @default(autoincrement())
+  roomBookingId Int
+  roomId        Int
+  roomBooking   RoomBooking @relation(fields: [roomBookingId], references: [id], onDelete: Cascade)
+  room          Room        @relation(fields: [roomId], references: [id])
+
+  @@unique([roomBookingId, roomId])
+}
+
+model EventBooking {
+  id             Int           @id @default(autoincrement())
+  referenceCode  String        @unique
+  eventType      String        // WEDDING | RECEPTION | ENGAGEMENT | SEMINAR | BIRTHDAY
+  layoutPreset   String        @default("MANDAP") // MANDAP | RECEPTION | SEMINAR
+  hostName       String
+  hostPhone      String
+  hostEmail      String?
+  eventDate      DateTime
+  guestCount     Int
+  packageTier    String        @default("ROYAL_MARIGOLD") // SILVER_LAWN | ROYAL_MARIGOLD | GRAND_EXOTIKA
+  roomsBlocked   Int           @default(0)
+  estimatedTotal Int
+  depositPaid    Int           @default(0)
+  isSiteVisit    Boolean       @default(false)
+  status         String        @default("INQUIRY") // INQUIRY | SITE_VISIT | DATE_HELD | CONFIRMED | COMPLETED | CANCELLED
+  notes          String?
+  roomBookings   RoomBooking[]
+  createdAt      DateTime      @default(now())
+}
+
+model DiningTable {
+  id           Int                @id @default(autoincrement())
+  tableCode    String             @unique
+  zone         String             // INDOOR_AC | GARDEN_TERRACE
+  seats        Int
+  reservations TableReservation[]
+}
+
+model TableReservation {
+  id              Int         @id @default(autoincrement())
+  referenceCode   String      @unique
+  tableId         Int
+  table           DiningTable @relation(fields: [tableId], references: [id])
+  guestName       String
+  guestPhone      String
+  reservationDate DateTime
+  timeSlot        String      // e.g. "13:00", "19:30", "21:00"
+  partySize       Int
+  occasion        String?
+  status          String      @default("CONFIRMED") // CONFIRMED | SEATED | COMPLETED | CANCELLED
+  createdAt       DateTime    @default(now())
+}
+
+model ServiceRequest {
+  id          Int      @id @default(autoincrement())
+  bookingRef  String
+  roomNumber  String?
+  requestType String   // ROOM_SERVICE | HOUSEKEEPING | LAUNDRY | CAB_TRANSFER | EVENT_NOTE
+  details     String
+  status      String   @default("OPEN") // OPEN | IN_PROGRESS | DONE
+  createdAt   DateTime @default(now())
+}

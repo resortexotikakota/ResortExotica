@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sandstone: #fbf8f3;
+  --bg-ivory: #f4efe6;
+  --emerald-deep: #0f2e24;
+  --emerald-muted: #1b4335;
+  --marigold-gold: #d4a359;
+  --terracotta: #b85d3b;
+  --ink-primary: #1a1d1a;
+  --ink-secondary: #545b56;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-sandstone);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, .font-serif-display {
+  font-family: var(--font-display), Georgia, serif;
+}
