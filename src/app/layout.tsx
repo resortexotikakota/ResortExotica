@@ -16,6 +16,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://resortexotika.dpdns.org"),
   title: "Resort Exotika, Kota | 50 AC Rooms, Marriage Garden & Banquet",
   description:
     "Best for hotel stays and marriage parties in Kunadi, Kota. 50 AC rooms (Deluxe Double & Luxury Triple Occupancy) from ₹1,200 to ₹4,000 + GST. Directed by Dr. Jeetendra Gautam Bhandari.",
