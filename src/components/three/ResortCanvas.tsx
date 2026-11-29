@@ -88,7 +88,8 @@ export default function ResortCanvas() {
   const info = ZONE_DETAILS[activeZone];
 
   return (
-    <div className="relative h-[560px] w-full overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-[#0f2e24] shadow-2xl md:h-[640px]">
+    <div className="space-y-3 md:space-y-0">
+    <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-[#0f2e24] shadow-2xl md:h-[640px]">
       <ThreeCanvas
         activeZone={activeZone}
         mood={mood}
@@ -96,61 +97,64 @@ export default function ResortCanvas() {
         onSelectZone={(z) => setActiveZone(z)}
       />
 
-      {/* Top Left: Zone Teleporter */}
-      <div className="pointer-events-auto absolute left-4 top-4 flex flex-wrap gap-1.5 rounded-2xl bg-[#0f2e24]/85 p-1.5 backdrop-blur-md border border-white/10">
-        {(
-          [
-            ["OVERVIEW", "Overview"],
-            ["ROOMS", "50 Rooms"],
-            ["GARDEN", "Marriage Garden"],
-            ["BANQUET", "Banquet Hall"],
-            ["RESTAURANT", "Restaurant"],
-          ] as [ZoneId, string][]
-        ).map(([id, label]) => (
+      {/* Top HUD: stacked on mobile, split left/right on desktop */}
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-col gap-2 md:inset-x-4 md:top-4 md:flex-row md:items-start md:justify-between">
+        {/* Zone Teleporter */}
+        <div className="pointer-events-auto flex flex-wrap gap-1 rounded-2xl border border-white/10 bg-[#0f2e24]/85 p-1.5 backdrop-blur-md">
+          {(
+            [
+              ["OVERVIEW", "Overview"],
+              ["ROOMS", "50 Rooms"],
+              ["GARDEN", "Marriage Garden"],
+              ["BANQUET", "Banquet Hall"],
+              ["RESTAURANT", "Restaurant"],
+            ] as [ZoneId, string][]
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setActiveZone(id)}
+              className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold transition sm:px-3 sm:py-1.5 sm:text-xs ${
+                activeZone === id
+                  ? "bg-[#d4a359] text-[#0f2e24] shadow"
+                  : "text-[#fbf8f3]/85 hover:bg-white/10"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Mood Switcher */}
+        <div className="pointer-events-auto flex w-fit items-center gap-1 rounded-2xl border border-white/10 bg-[#0f2e24]/85 p-1.5 backdrop-blur-md">
           <button
-            key={id}
-            onClick={() => setActiveZone(id)}
-            className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-              activeZone === id
-                ? "bg-[#d4a359] text-[#0f2e24] shadow"
-                : "text-[#fbf8f3]/85 hover:bg-white/10"
+            onClick={() => setMood("DAY")}
+            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition sm:py-1.5 sm:text-xs ${
+              mood === "DAY" ? "bg-[#fbf8f3] text-[#0f2e24]" : "text-[#fbf8f3]/80 hover:bg-white/10"
             }`}
           >
-            {label}
+            <Sun className="h-3.5 w-3.5" /> Day
           </button>
-        ))}
-      </div>
-
-      {/* Top Right: Mood Switcher */}
-      <div className="pointer-events-auto absolute right-4 top-4 flex items-center gap-1 rounded-2xl bg-[#0f2e24]/85 p-1.5 backdrop-blur-md border border-white/10">
-        <button
-          onClick={() => setMood("DAY")}
-          className={`flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium transition ${
-            mood === "DAY" ? "bg-[#fbf8f3] text-[#0f2e24]" : "text-[#fbf8f3]/80 hover:bg-white/10"
-          }`}
-        >
-          <Sun className="h-3.5 w-3.5" /> Day
-        </button>
-        <button
-          onClick={() => setMood("SUNSET")}
-          className={`flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium transition ${
-            mood === "SUNSET" ? "bg-[#d4a359] text-[#0f2e24]" : "text-[#fbf8f3]/80 hover:bg-white/10"
-          }`}
-        >
-          <Sunset className="h-3.5 w-3.5" /> Sunset
-        </button>
-        <button
-          onClick={() => setMood("NIGHT")}
-          className={`flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium transition ${
-            mood === "NIGHT" ? "bg-[#1e293b] text-[#ffd27d] border border-[#ffd27d]/40" : "text-[#fbf8f3]/80 hover:bg-white/10"
-          }`}
-        >
-          <Moon className="h-3.5 w-3.5" /> Wedding Night
-        </button>
+          <button
+            onClick={() => setMood("SUNSET")}
+            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition sm:py-1.5 sm:text-xs ${
+              mood === "SUNSET" ? "bg-[#d4a359] text-[#0f2e24]" : "text-[#fbf8f3]/80 hover:bg-white/10"
+            }`}
+          >
+            <Sunset className="h-3.5 w-3.5" /> Sunset
+          </button>
+          <button
+            onClick={() => setMood("NIGHT")}
+            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition sm:py-1.5 sm:text-xs ${
+              mood === "NIGHT" ? "bg-[#1e293b] text-[#ffd27d] border border-[#ffd27d]/40" : "text-[#fbf8f3]/80 hover:bg-white/10"
+            }`}
+          >
+            <Moon className="h-3.5 w-3.5" /> Wedding Night
+          </button>
+        </div>
       </div>
 
       {/* Bottom Left: Garden Layout Switcher */}
-      <div className="pointer-events-auto absolute bottom-4 left-4 hidden flex-col gap-1.5 rounded-2xl bg-[#0f2e24]/85 p-3 backdrop-blur-md border border-white/10 sm:flex">
+      <div className="pointer-events-auto absolute bottom-4 left-4 z-20 hidden flex-col gap-1.5 rounded-2xl bg-[#0f2e24]/85 p-3 backdrop-blur-md border border-white/10 sm:flex">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#d4a359]">
           <Sparkles className="h-3.5 w-3.5" /> 3D Lawn Layout Preview
         </div>
@@ -181,8 +185,8 @@ export default function ResortCanvas() {
         </div>
       </div>
 
-      {/* Bottom Right: Selected Zone Card */}
-      <div className="pointer-events-auto absolute bottom-4 right-4 max-w-xs overflow-hidden rounded-2xl bg-[#0f2e24]/92 text-[#fbf8f3] backdrop-blur-md border border-[#d4a359]/40 shadow-xl">
+      {/* Desktop Bottom Right: Selected Zone Card */}
+      <div className="pointer-events-auto absolute bottom-4 right-4 z-20 hidden max-w-xs overflow-hidden rounded-2xl bg-[#0f2e24]/92 text-[#fbf8f3] backdrop-blur-md border border-[#d4a359]/40 shadow-xl md:block">
         <img src={info.image} alt={info.title} className="h-24 w-full object-cover" />
         <div className="p-4">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#d4a359]">
@@ -200,6 +204,26 @@ export default function ResortCanvas() {
         </Link>
         </div>
       </div>
+    </div>
+
+    {/* Mobile Selected Zone Card (below 3D canvas so it never blocks touch/3D labels) */}
+    <div className="overflow-hidden rounded-2xl border border-[#d4a359]/40 bg-[#0f2e24] text-[#fbf8f3] shadow-lg md:hidden">
+      <div className="flex items-center gap-3 p-3.5">
+        <img src={info.image} alt={info.title} className="h-20 w-24 shrink-0 rounded-xl object-cover" />
+        <div className="min-w-0 flex-1">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#d4a359]">
+            {info.title}
+          </div>
+          <p className="mt-0.5 text-xs text-[#fbf8f3]/80 line-clamp-2">{info.subtitle}</p>
+          <Link
+            href={info.ctaHref}
+            className="mt-2 inline-flex items-center gap-1 rounded-lg bg-[#d4a359] px-3 py-1.5 text-[11px] font-bold text-[#0f2e24]"
+          >
+            {info.ctaLabel} <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+      </div>
+    </div>
     </div>
   );
 }

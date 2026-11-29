@@ -141,11 +141,11 @@ export default function HomePage() {
                       </span>
                     </div>
                     <div className="p-6 pb-0">
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-full bg-[#f4efe6] px-3 py-1 text-xs font-semibold text-[#0f2e24]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#f4efe6] px-3 py-1 text-[11px] font-semibold text-[#0f2e24]">
                         {room.floorRange}
                       </span>
-                      <span className="text-lg font-bold text-[#b85d3b]">
+                      <span className="shrink-0 whitespace-nowrap text-base font-bold text-[#b85d3b] sm:text-lg">
                         ₹{room.pricePerNight.toLocaleString("en-IN")}
                         <span className="text-xs font-normal text-[#545b56]"> + GST/nt</span>
                       </span>

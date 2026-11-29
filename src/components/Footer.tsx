@@ -48,7 +48,7 @@ export default function Footer() {
         <div className="flex flex-col gap-2 text-sm">
           <span className="font-semibold text-[#d4a359]">Quick Links</span>
           <Link href="/book?tab=room" className="text-[#fbf8f3]/80 hover:text-white">
-            Book 45-Room Stays
+            Book 50-Room Stays
           </Link>
           <Link href="/book?tab=event" className="text-[#fbf8f3]/80 hover:text-white">
             Marriage Garden & Events
@@ -61,7 +61,7 @@ export default function Footer() {
           </Link>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-[#fbf8f3]/50">
+      <div className="border-t border-white/10 pb-20 pt-4 text-center text-xs text-[#fbf8f3]/50 sm:pb-6">
         © {new Date().getFullYear()} Resort Exotika, Kota. All rights reserved.
       </div>
     </footer>
