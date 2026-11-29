@@ -22,7 +22,14 @@ export default function Footer() {
         <div className="space-y-2 text-sm text-[#fbf8f3]/80">
           <div className="flex items-start gap-2">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#d4a359]" />
-            <span>{RESORT_INFO.address}</span>
+            <a
+              href={RESORT_INFO.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-white"
+            >
+              {RESORT_INFO.address}
+            </a>
           </div>
           <div className="flex items-start gap-2">
             <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#d4a359]" />

@@ -1,6 +1,6 @@
 import { MapPin, Car, Clock } from "lucide-react";
 import Link from "next/link";
-import { KOTA_LANDMARKS } from "@/lib/constants";
+import { KOTA_LANDMARKS, RESORT_INFO } from "@/lib/constants";
 
 export default function KotaConcierge() {
   return (
@@ -16,7 +16,7 @@ export default function KotaConcierge() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Resort+Exotika+Kunadi+Bundi+Road+Kota+Rajasthan"
+            href={RESORT_INFO.mapsUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-[#0f2e24]/25 bg-white px-4 py-2.5 text-xs font-bold text-[#0f2e24] hover:border-[#d4a359]"
@@ -50,6 +50,15 @@ export default function KotaConcierge() {
             <p className="mt-1 text-xs text-[#545b56]">{loc.note}</p>
           </div>
         ))}
+      </div>
+      <div className="mt-6 overflow-hidden rounded-2xl border border-[#d4a359]/30 bg-white shadow-sm">
+        <iframe
+          title="Resort Exotika Kota Location Map"
+          src={`https://maps.google.com/maps?q=${RESORT_INFO.coordinates.lat},${RESORT_INFO.coordinates.lng}&z=16&output=embed`}
+          className="h-64 w-full border-0 sm:h-72"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
     </section>
   );

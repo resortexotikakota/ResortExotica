@@ -57,6 +57,12 @@ export default function RootLayout({
     },
     telephone: "+91-6376564238",
     email: "resortexotika@gmail.com",
+    hasMap: "https://maps.app.goo.gl/D9zidSygnhv7MSBZ9",
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 25.203017,
+      longitude: 75.836154,
+    },
     numberOfRooms: 50,
     image: "/images/real/hotel-exotika.jpeg",
   };

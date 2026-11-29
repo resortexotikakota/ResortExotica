@@ -7,6 +7,8 @@ export const RESORT_INFO = {
   phones: ["6376564238", "9414189896", "9587781111"],
   whatsappNumber: "916376564238",
   email: "resortexotika@gmail.com",
+  mapsUrl: "https://maps.app.goo.gl/D9zidSygnhv7MSBZ9",
+  coordinates: { lat: 25.203017, lng: 75.836154 },
   totalRooms: 50,
   priceRangeLabel: "₹1,200 – ₹4,000 + GST",
 } as const;
