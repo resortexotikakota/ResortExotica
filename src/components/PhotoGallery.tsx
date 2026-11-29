@@ -55,16 +55,9 @@ const GALLERY_ITEMS = [
   },
   {
     src: "/images/real/resort-08.jpeg",
-    title: "Resort Exotika & food O'clock (Daytime)",
+    title: "Resort Exotika Exterior (Daytime)",
     category: "Property",
-    caption: "Full street-side view featuring the main porch & food O'clock Garden Dining Restaurant.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-06.jpeg",
-    title: "food O'clock Restaurant & Corner Entrance",
-    category: "Dining",
-    caption: "On-site Garden & Dining Restaurant right at Resort Exotika, Kunadi.",
+    caption: "Full street-side view featuring the main porch entrance on Bundi Road, Kunadi.",
     orientation: "wide",
   },
 ];
@@ -73,7 +66,7 @@ export default function PhotoGallery() {
   const [filter, setFilter] = useState("All");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const categories = ["All", "Property", "Rooms", "Marriage Garden", "Dining"];
+  const categories = ["All", "Property", "Rooms", "Marriage Garden"];
   const visible =
     filter === "All" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((i) => i.category === filter);
 

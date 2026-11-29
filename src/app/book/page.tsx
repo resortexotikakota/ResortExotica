@@ -260,7 +260,7 @@ function BookingEngineInner() {
           All-in-One Booking Engine
         </span>
         <h1 className="font-serif-display mt-1 text-3xl font-bold text-[#0f2e24] sm:text-4xl">
-          Book Rooms, Marriage Garden or Dining Tables
+          Book Rooms or Marriage &amp; Events Garden
         </h1>
       </div>
 
@@ -327,7 +327,6 @@ function BookingEngineInner() {
             {[
               { id: "room" as TabType, label: "Room Stays (50 Rooms)", icon: BedDouble },
               { id: "event" as TabType, label: "Marriage & Events Garden", icon: Sparkles },
-              { id: "table" as TabType, label: "Restaurant Table Picker", icon: Utensils },
             ].map(({ id, label, icon: Icon }) => (
               <button
                 key={id}

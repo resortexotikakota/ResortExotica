@@ -46,7 +46,7 @@ export default function RootLayout({
     "@type": "Resort",
     name: "Resort Exotika",
     description:
-      "3-star resort and Marriage & Events Garden in Kunadi, Kota, Rajasthan featuring 50 AC rooms, banquet hall, and on-site restaurant.",
+      "3-star resort and Marriage & Events Garden in Kunadi, Kota, Rajasthan featuring 50 AC rooms and AC Banquet Hall.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Near Allen Coaching Institute, Bundi Road, Kunadi",

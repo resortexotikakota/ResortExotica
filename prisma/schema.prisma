@@ -102,3 +102,13 @@ model ServiceRequest {
   status      String   @default("OPEN") // OPEN | IN_PROGRESS | DONE
   createdAt   DateTime @default(now())
 }
+
+model GuestReview {
+  id        Int      @id @default(autoincrement())
+  guestName String
+  city      String   @default("Kota")
+  stayType  String   @default("HOTEL_STAY") // HOTEL_STAY | MARRIAGE_EVENT | BANQUET
+  rating    Int      // 1 to 5
+  comment   String
+  createdAt DateTime @default(now())
+}

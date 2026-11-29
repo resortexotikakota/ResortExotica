@@ -57,13 +57,6 @@ const ZONE_DETAILS: Record<
     ctaHref: "/book?tab=room",
     image: "/images/real/suite-room-1.jpeg",
   },
-  RESTAURANT: {
-    title: "food O'clock · Garden & Dining",
-    subtitle: "On-site Garden & Dining Restaurant with Rajasthani & North Indian specialties.",
-    ctaLabel: "Reserve a Table",
-    ctaHref: "/book?tab=table",
-    image: "/images/real/resort-06.jpeg",
-  },
   GARDEN: {
     title: "Marriage & Events Garden",
     subtitle: "Manicured green lawn behind the cylindrical balcony wing—preview Mandap, Reception, or Seminar.",
@@ -98,7 +91,6 @@ export default function ResortCanvas() {
               ["ROOMS", "50 Rooms"],
               ["GARDEN", "Marriage Garden"],
               ["BANQUET", "Banquet Hall"],
-              ["RESTAURANT", "Restaurant"],
             ] as [ZoneId, string][]
           ).map(([id, label]) => (
             <button
@@ -161,7 +153,6 @@ export default function ResortCanvas() {
               ["ROOMS", "50 Rooms"],
               ["GARDEN", "Marriage Garden"],
               ["BANQUET", "Banquet Hall"],
-              ["RESTAURANT", "Restaurant"],
             ] as [ZoneId, string][]
           ).map(([id, label]) => (
             <button

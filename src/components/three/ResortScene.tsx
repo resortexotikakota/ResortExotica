@@ -5,7 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Stars, Html, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
-export type ZoneId = "OVERVIEW" | "ROOMS" | "RESTAURANT" | "GARDEN" | "BANQUET";
+export type ZoneId = "OVERVIEW" | "ROOMS" | "GARDEN" | "BANQUET";
 export type MoodId = "DAY" | "SUNSET" | "NIGHT";
 export type GardenLayoutId = "EMPTY" | "MANDAP" | "RECEPTION" | "SEMINAR";
 
@@ -19,7 +19,6 @@ interface ResortSceneProps {
 const ZONE_CAMERAS: Record<ZoneId, { pos: [number, number, number]; target: [number, number, number] }> = {
   OVERVIEW: { pos: [20, 13, 24], target: [0, 1.8, -1] },
   ROOMS: { pos: [-12, 6, 15], target: [-3.5, 3.0, 2] },
-  RESTAURANT: { pos: [-14, 4.5, 11], target: [-9.5, 1.4, 5.5] },
   GARDEN: { pos: [7, 7.5, -18], target: [2, 1.2, -7] },
   BANQUET: { pos: [-14, 5.5, -16], target: [-7.5, 1.8, -9.5] },
 };
@@ -267,40 +266,6 @@ export default function ResortScene({
             className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg backdrop-blur border border-[#d4a359]/50 whitespace-nowrap"
           >
             50-Room Hotel Wing (101–315)
-          </button>
-        </Html>
-      </group>
-
-      {/* food O'clock GARDEN & DINING RESTAURANT (Front-left, matching resort-08.jpeg) */}
-      <group
-        position={[-10.5, 0, 5.2]}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelectZone("RESTAURANT");
-        }}
-      >
-        <mesh position={[0, 1.35, 0]} castShadow receiveShadow>
-          <boxGeometry args={[4.4, 2.7, 3.6]} />
-          <meshStandardMaterial color="#1f2924" roughness={0.65} />
-        </mesh>
-        <mesh position={[0, 2.8, 0]}>
-          <boxGeometry args={[4.7, 0.22, 3.9]} />
-          <meshStandardMaterial color="#b85d3b" />
-        </mesh>
-        <mesh position={[0, 1.2, 1.84]}>
-          <boxGeometry args={[3.4, 1.8, 0.08]} />
-          <meshStandardMaterial
-            color="#2c3e3a"
-            emissive={isNight ? "#ffb85c" : "#111"}
-            emissiveIntensity={isNight ? 0.9 : 0.1}
-          />
-        </mesh>
-        <Html position={[0, 3.5, 0]} center zIndexRange={[10, 0]}>
-          <button
-            onClick={() => onSelectZone("RESTAURANT")}
-            className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg border border-[#d4a359]/50 whitespace-nowrap"
-          >
-            food O&apos;clock · Dining &amp; Terrace
           </button>
         </Html>
       </group>

@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { BedDouble, Utensils, Sparkles, Car, Star, ArrowRight, Check } from "lucide-react";
+import { BedDouble, Sparkles, Car, ArrowRight, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ResortCanvas from "@/components/three/ResortCanvas";
 import GardenEstimator from "@/components/GardenEstimator";
 import KotaConcierge from "@/components/KotaConcierge";
 import PhotoGallery from "@/components/PhotoGallery";
+import ReviewsSection from "@/components/ReviewsSection";
 import { ROOM_CATEGORIES, type RoomCategoryKey } from "@/lib/constants";
 
 const ROOM_IMAGES: Record<RoomCategoryKey, string> = {
@@ -48,7 +49,7 @@ export default function HomePage() {
                 href="/book"
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#0f2e24] px-5 py-3 text-sm font-bold text-[#fbf8f3] shadow-lg transition hover:bg-[#1b4335]"
               >
-                Book Stay, Event or Table <ArrowRight className="h-4 w-4 text-[#d4a359]" />
+                Book Stay or Event <ArrowRight className="h-4 w-4 text-[#d4a359]" />
               </Link>
               <Link
                 href="/track"
@@ -62,8 +63,8 @@ export default function HomePage() {
           <ResortCanvas />
         </section>
 
-        {/* 4 Pillars Strip */}
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 3 Pillars Strip */}
+        <section className="grid gap-4 sm:grid-cols-3">
           {[
             {
               icon: BedDouble,
@@ -76,12 +77,6 @@ export default function HomePage() {
               title: "Marriage Garden",
               desc: "Up to 800 guests with Mandap, Reception & Seminar setups.",
               href: "/book?tab=event",
-            },
-            {
-              icon: Utensils,
-              title: "Exotika Kitchen",
-              desc: "Indoor AC dining & garden terrace tables with room service.",
-              href: "/book?tab=table",
             },
             {
               icon: Car,
@@ -212,49 +207,8 @@ export default function HomePage() {
         {/* Kota Concierge */}
         <KotaConcierge />
 
-        {/* Guest Reviews */}
-        <section className="space-y-6">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#b85d3b]">
-              Guest Voices
-            </span>
-            <h2 className="font-serif-display mt-1 text-3xl font-bold text-[#0f2e24]">
-              Warm Hospitality in the Heart of Kunadi
-            </h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                quote:
-                  "Polite, supportive staff and very clean AC rooms. Being minutes from Allen Kunadi made our family trip effortless.",
-                author: "Rajeshwari & Family · Jaipur",
-              },
-              {
-                quote:
-                  "We hosted our sister's sangeet and wedding in the Marriage Garden—the lighting and homely Rajasthani food won everyone over.",
-                author: "Vikramaditya S. · Kota",
-              },
-              {
-                quote:
-                  "Loved the garden terrace dinner and quick room service. Having a live pass to request our Kota Junction cab was super handy.",
-                author: "Ananya M. · Delhi",
-              },
-            ].map((rev) => (
-              <div
-                key={rev.author}
-                className="rounded-3xl border border-[#d4a359]/25 bg-white p-6 shadow-sm"
-              >
-                <div className="flex gap-1 text-[#d4a359]">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#1a1d1a]">&ldquo;{rev.quote}&rdquo;</p>
-                <div className="mt-4 text-xs font-bold text-[#0f2e24]">{rev.author}</div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Live Guest Reviews & Ratings */}
+        <ReviewsSection />
       </main>
 
       <Footer />

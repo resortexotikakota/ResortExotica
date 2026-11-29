@@ -51,10 +51,7 @@ export default function Footer() {
             Book 50-Room Stays
           </Link>
           <Link href="/book?tab=event" className="text-[#fbf8f3]/80 hover:text-white">
-            Marriage Garden & Events
-          </Link>
-          <Link href="/book?tab=table" className="text-[#fbf8f3]/80 hover:text-white">
-            Restaurant Table Reservations
+            Marriage Garden &amp; Banquet Hall
           </Link>
           <Link href="/track" className="text-[#fbf8f3]/80 hover:text-white">
             Track Booking & Stay Requests

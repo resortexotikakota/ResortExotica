@@ -186,6 +186,38 @@ async function main() {
     });
   }
 
+  const existingReviews = await prisma.guestReview.count();
+  if (existingReviews === 0) {
+    await prisma.guestReview.createMany({
+      data: [
+        {
+          guestName: "Rajeshwari & Family",
+          city: "Jaipur",
+          stayType: "HOTEL_STAY",
+          rating: 5,
+          comment:
+            "Polite, supportive staff and very clean AC rooms. Being minutes from Allen Kunadi made our family trip effortless.",
+        },
+        {
+          guestName: "Vikramaditya Singh",
+          city: "Kota",
+          stayType: "MARRIAGE_EVENT",
+          rating: 5,
+          comment:
+            "We hosted our sister's sangeet and wedding in the Marriage Garden—the lighting, spacious lawn, and 50-room stay for guests made everything seamless.",
+        },
+        {
+          guestName: "Ananya Malhotra",
+          city: "Delhi",
+          stayType: "BANQUET",
+          rating: 5,
+          comment:
+            "Loved the AC Banquet Hall and warm hospitality. Having a live pass to request our Kota Junction cab was super handy.",
+        },
+      ],
+    });
+  }
+
   console.log("Seeded Resort Exotika database successfully.");
 }
 
