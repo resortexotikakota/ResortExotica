@@ -26,7 +26,8 @@ export default function Navbar() {
               Resort Exotika
             </span>
             <span className="block whitespace-nowrap text-[10px] font-medium uppercase tracking-wider text-[#b85d3b] sm:text-[11px]">
-              Kunadi · Kota, Rajasthan
+              <span className="sm:hidden">Kunadi · Kota</span>
+              <span className="hidden sm:inline">Kunadi · Kota, Rajasthan</span>
             </span>
           </div>
         </Link>

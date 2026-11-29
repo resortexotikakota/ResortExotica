@@ -89,7 +89,61 @@ export default function ResortCanvas() {
 
   return (
     <div className="space-y-3 md:space-y-0">
-    <div className="relative isolate h-[460px] w-full overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-[#0f2e24] shadow-2xl md:h-[640px]">
+      {/* Mobile Top Controls (outside canvas so 3D view is 100% unobstructed on phones) */}
+      <div className="flex flex-col gap-2 md:hidden">
+        <div className="flex flex-wrap gap-1 rounded-2xl border border-[#d4a359]/30 bg-[#0f2e24] p-1.5 shadow">
+          {(
+            [
+              ["OVERVIEW", "Overview"],
+              ["ROOMS", "50 Rooms"],
+              ["GARDEN", "Marriage Garden"],
+              ["BANQUET", "Banquet Hall"],
+              ["RESTAURANT", "Restaurant"],
+            ] as [ZoneId, string][]
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setActiveZone(id)}
+              className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold transition ${
+                activeZone === id
+                  ? "bg-[#d4a359] text-[#0f2e24] shadow"
+                  : "text-[#fbf8f3]/85 hover:bg-white/10"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex w-fit items-center gap-1 rounded-2xl border border-[#d4a359]/30 bg-[#0f2e24] p-1.5 shadow">
+          <button
+            onClick={() => setMood("DAY")}
+            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition ${
+              mood === "DAY" ? "bg-[#fbf8f3] text-[#0f2e24]" : "text-[#fbf8f3]/80"
+            }`}
+          >
+            <Sun className="h-3.5 w-3.5" /> Day
+          </button>
+          <button
+            onClick={() => setMood("SUNSET")}
+            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition ${
+              mood === "SUNSET" ? "bg-[#d4a359] text-[#0f2e24]" : "text-[#fbf8f3]/80"
+            }`}
+          >
+            <Sunset className="h-3.5 w-3.5" /> Sunset
+          </button>
+          <button
+            onClick={() => setMood("NIGHT")}
+            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition ${
+              mood === "NIGHT" ? "bg-[#1e293b] text-[#ffd27d] border border-[#ffd27d]/40" : "text-[#fbf8f3]/80"
+            }`}
+          >
+            <Moon className="h-3.5 w-3.5" /> Wedding Night
+          </button>
+        </div>
+      </div>
+
+    <div className="relative isolate h-[380px] w-full overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-[#0f2e24] shadow-2xl md:h-[640px]">
       <ThreeCanvas
         activeZone={activeZone}
         mood={mood}
@@ -97,8 +151,8 @@ export default function ResortCanvas() {
         onSelectZone={(z) => setActiveZone(z)}
       />
 
-      {/* Top HUD: stacked on mobile, split left/right on desktop */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-col gap-2 md:inset-x-4 md:top-4 md:flex-row md:items-start md:justify-between">
+      {/* Desktop Top HUD */}
+      <div className="pointer-events-none absolute inset-x-4 top-4 z-20 hidden items-start justify-between md:flex">
         {/* Zone Teleporter */}
         <div className="pointer-events-auto flex flex-wrap gap-1 rounded-2xl border border-white/10 bg-[#0f2e24]/85 p-1.5 backdrop-blur-md">
           {(
