@@ -6,100 +6,65 @@ import { X, Expand, Camera, ChevronLeft, ChevronRight } from "lucide-react";
 const GALLERY_ITEMS = [
   {
     src: "/images/real/hotel-exotika.jpeg",
-    title: "Hotel & Resort Exotika Facade",
+    title: "Hotel & Resort Exotika · Street Exterior (Dusk)",
     category: "Property",
-    caption: "Welcome to Resort Exotika, Bundi Road, Kunadi, Kota — 50 AC rooms & grand celebration lawns.",
+    caption: "Iconic 3-story Kunadi facade with rooftop HOTEL sign, curved entrance canopy & corner signage.",
     orientation: "standard",
   },
   {
-    src: "/images/real/garden-area.avif",
-    title: "Grand Marriage & Party Garden Lawn",
+    src: "/images/real/resort-03.jpeg",
+    title: "Garden-Facing Wing & Marriage Lawn",
     category: "Marriage Garden",
-    caption: "Expansive green lawn ideal for weddings, receptions, sangeet & large family celebrations.",
-    orientation: "standard",
-  },
-  {
-    src: "/images/real/banquet-hall.jpeg",
-    title: "Exotika Banquet & Event Hall",
-    category: "Marriage Garden",
-    caption: "Air-conditioned banquet hall for receptions, engagements, and corporate/coaching gatherings.",
-    orientation: "standard",
+    caption: "Signature cylindrical balcony tower, potted palms & manicured green marriage lawn.",
+    orientation: "wide",
   },
   {
     src: "/images/real/resort-10.jpeg",
-    title: "Exotika Entrance & Vertical View",
-    category: "Property",
-    caption: "Directed by Dr. Jeetendra Gautam Bhandari — warm Kota hospitality.",
+    title: "Deluxe Double Occupancy Room",
+    category: "Rooms",
+    caption: "Clean, comfortable double occupancy AC room starting from ₹1,200 + GST.",
     orientation: "portrait",
+  },
+  {
+    src: "/images/real/resort-09.jpeg",
+    title: "Luxury Triple Occupancy Room",
+    category: "Rooms",
+    caption: "Spacious double + single bed layout with warm bedside lighting—ideal for families & groups.",
+    orientation: "wide",
   },
   {
     src: "/images/real/suite-room-1.jpeg",
     title: "Royal Exotika Suite",
     category: "Rooms",
-    caption: "Rooms starting from ₹1,200 to ₹4,000 + GST with modern amenities & 24-hr room service.",
+    caption: "Premium suite with king bed, velvet lounge sofa & recessed cove lighting (₹4,000 + GST).",
     orientation: "standard",
   },
   {
-    src: "/images/real/resort-01.jpeg",
-    title: "Deluxe Double Occupancy Wing",
-    category: "Rooms",
-    caption: "Clean, spacious interiors tailored for families, couples & Kota visitors.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-02.jpeg",
-    title: "Celebration & Evening Ambience",
+    src: "/images/real/banquet-hall.jpeg",
+    title: "Exotika AC Banquet Hall",
     category: "Marriage Garden",
-    caption: "Best for hotel stays and grand marriage parties in Kota.",
-    orientation: "wide",
+    caption: "Air-conditioned banquet hall for receptions, engagements & family gatherings.",
+    orientation: "standard",
   },
   {
-    src: "/images/real/resort-03.jpeg",
-    title: "Resort Exotika Courtyard & Grounds",
+    src: "/images/real/garden-area.avif",
+    title: "Grand Marriage & Party Garden",
+    category: "Marriage Garden",
+    caption: "Expansive open-air lawn best for grand marriage parties in Kota.",
+    orientation: "standard",
+  },
+  {
+    src: "/images/real/resort-08.jpeg",
+    title: "Resort Exotika & food O'clock (Daytime)",
     category: "Property",
-    caption: "Ample parking, lush greenery, and serene hospitality in Kunadi.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-04.jpeg",
-    title: "Guest Lounge & Room Comfort",
-    category: "Rooms",
-    caption: "Thoughtfully designed rooms with warm lighting and crisp linens.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-05.jpeg",
-    title: "Party & Event Setup",
-    category: "Marriage Garden",
-    caption: "Custom stage, mandap, and catering setups for memorable occasions.",
+    caption: "Full street-side view featuring the main porch & food O'clock Garden Dining Restaurant.",
     orientation: "wide",
   },
   {
     src: "/images/real/resort-06.jpeg",
-    title: "Resort Dining & Hospitality",
-    category: "Property",
-    caption: "Freshly prepared Rajasthani & North Indian cuisine for stays and events.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-07.jpeg",
-    title: "Wedding Reception & Lighting",
-    category: "Marriage Garden",
-    caption: "Illuminated evening lawns built for unforgettable wedding nights.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-08.jpeg",
-    title: "Luxury Triple Occupancy Interior",
-    category: "Rooms",
-    caption: "Extra space and comfort for groups and wedding families.",
-    orientation: "wide",
-  },
-  {
-    src: "/images/real/resort-09.jpeg",
-    title: "Event Lawn & Gathering Space",
-    category: "Marriage Garden",
-    caption: "Seamless indoor-outdoor flow between banquet hall and garden lawn.",
+    title: "food O'clock Restaurant & Corner Entrance",
+    category: "Dining",
+    caption: "On-site Garden & Dining Restaurant right at Resort Exotika, Kunadi.",
     orientation: "wide",
   },
 ];
@@ -108,7 +73,7 @@ export default function PhotoGallery() {
   const [filter, setFilter] = useState("All");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const categories = ["All", "Property", "Rooms", "Marriage Garden"];
+  const categories = ["All", "Property", "Rooms", "Marriage Garden", "Dining"];
   const visible =
     filter === "All" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((i) => i.category === filter);
 

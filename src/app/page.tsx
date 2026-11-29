@@ -9,8 +9,8 @@ import PhotoGallery from "@/components/PhotoGallery";
 import { ROOM_CATEGORIES, type RoomCategoryKey } from "@/lib/constants";
 
 const ROOM_IMAGES: Record<RoomCategoryKey, string> = {
-  DELUXE: "/images/real/resort-01.jpeg",
-  BALCONY: "/images/real/resort-08.jpeg",
+  DELUXE: "/images/real/resort-10.jpeg",
+  BALCONY: "/images/real/resort-09.jpeg",
   FAMILY: "/images/real/suite-room-1.jpeg",
 };
 

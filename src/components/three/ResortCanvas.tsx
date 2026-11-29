@@ -41,37 +41,42 @@ const ThreeCanvas = dynamic(
 
 const ZONE_DETAILS: Record<
   ZoneId,
-  { title: string; subtitle: string; ctaLabel: string; ctaHref: string }
+  { title: string; subtitle: string; ctaLabel: string; ctaHref: string; image: string }
 > = {
   OVERVIEW: {
     title: "Resort Exotika · Kunadi, Kota",
     subtitle: "Drag to orbit, scroll to zoom, or click any building/lawn to fly in.",
     ctaLabel: "Book Your Stay or Event",
     ctaHref: "/book",
+    image: "/images/real/hotel-exotika.jpeg",
   },
   ROOMS: {
     title: "50 AC Rooms (Floors 1–3)",
     subtitle: "Deluxe Double Occupancy (₹1,200), Luxury Triple Occupancy (₹2,500) & Royal Suite (₹4,000 + GST).",
     ctaLabel: "Book a Room",
     ctaHref: "/book?tab=room",
+    image: "/images/real/suite-room-1.jpeg",
   },
   RESTAURANT: {
-    title: "Exotika Kitchen & Garden Terrace",
-    subtitle: "Indoor AC dining & open-air garden tables with Rajasthani & Continental menus.",
+    title: "food O'clock · Garden & Dining",
+    subtitle: "On-site Garden & Dining Restaurant with Rajasthani & North Indian specialties.",
     ctaLabel: "Reserve a Table",
     ctaHref: "/book?tab=table",
+    image: "/images/real/resort-06.jpeg",
   },
   GARDEN: {
     title: "Marriage & Events Garden",
-    subtitle: "Up to 800 guests · Switch layouts above to preview Mandap, Reception, or Seminar.",
+    subtitle: "Manicured green lawn behind the cylindrical balcony wing—preview Mandap, Reception, or Seminar.",
     ctaLabel: "Hold Date / Estimate Event",
     ctaHref: "/book?tab=event",
+    image: "/images/real/resort-03.jpeg",
   },
   BANQUET: {
     title: "Exotika AC Banquet Hall",
     subtitle: "Fully air-conditioned celebration hall connected to the Marriage Garden for receptions & sangeet.",
     ctaLabel: "Book Banquet / Event",
     ctaHref: "/book?tab=event",
+    image: "/images/real/banquet-hall.jpeg",
   },
 };
 
@@ -177,7 +182,9 @@ export default function ResortCanvas() {
       </div>
 
       {/* Bottom Right: Selected Zone Card */}
-      <div className="pointer-events-auto absolute bottom-4 right-4 max-w-xs rounded-2xl bg-[#0f2e24]/90 p-4 text-[#fbf8f3] backdrop-blur-md border border-[#d4a359]/40 shadow-xl">
+      <div className="pointer-events-auto absolute bottom-4 right-4 max-w-xs overflow-hidden rounded-2xl bg-[#0f2e24]/92 text-[#fbf8f3] backdrop-blur-md border border-[#d4a359]/40 shadow-xl">
+        <img src={info.image} alt={info.title} className="h-24 w-full object-cover" />
+        <div className="p-4">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#d4a359]">
           <Compass className="h-3.5 w-3.5" /> Interactive Explorer
         </div>
@@ -191,6 +198,7 @@ export default function ResortCanvas() {
           {info.ctaLabel}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
+        </div>
       </div>
     </div>
   );
