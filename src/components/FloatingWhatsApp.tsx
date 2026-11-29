@@ -29,7 +29,7 @@ export default function FloatingWhatsApp() {
 
   const waUrl = buildWhatsAppBookingUrl(
     RESORT_INFO.whatsappNumber,
-    "Namaste Resort Exotika Kota! I would like to inquire about rooms / Marriage Garden availability."
+    `Namaste, Team Resort Exotika Kota,\n\nI would like to inquire about the availability of rooms and the marriage garden. Could you please share the availability and pricing details?\n\nThank you.`
   );
 
   return (
