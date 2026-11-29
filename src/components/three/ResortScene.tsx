@@ -220,7 +220,7 @@ export default function ResortScene({
               emissiveIntensity={isNight ? 1.8 : 0.5}
             />
           </mesh>
-          <Html position={[0, 0, 0.2]} center distanceFactor={22}>
+          <Html position={[0, 0, 0.2]} center distanceFactor={22} zIndexRange={[10, 0]}>
             <div className="pointer-events-none font-black tracking-[0.25em] text-red-400 text-sm drop-shadow-[0_0_8px_rgba(239,68,68,0.9)]">
               HOTEL
             </div>
@@ -233,7 +233,7 @@ export default function ResortScene({
             <boxGeometry args={[2.6, 2.2, 0.25]} />
             <meshStandardMaterial color="#fbf8f3" emissive="#fef3c7" emissiveIntensity={isNight ? 0.5 : 0.1} />
           </mesh>
-          <Html position={[0, 0, 0.2]} center distanceFactor={24}>
+          <Html position={[0, 0, 0.2]} center distanceFactor={24} zIndexRange={[10, 0]}>
             <div className="pointer-events-none rounded bg-white/95 px-2 py-1 text-center shadow border border-[#b85d3b]">
               <div className="text-[10px] font-black text-[#b85d3b] leading-tight">RESORT EXOTIKA</div>
               <div className="text-[7px] font-bold text-[#0f2e24]">50 ROOMS · BANQUET · GARDEN</div>
@@ -261,7 +261,7 @@ export default function ResortScene({
           </mesh>
         ))}
 
-        <Html position={[-1, 8.8, 0]} center distanceFactor={22}>
+        <Html position={[-1, 8.8, 0]} center distanceFactor={22} zIndexRange={[10, 0]}>
           <button
             onClick={() => onSelectZone("ROOMS")}
             className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg backdrop-blur border border-[#d4a359]/50 whitespace-nowrap"
@@ -295,7 +295,7 @@ export default function ResortScene({
             emissiveIntensity={isNight ? 0.9 : 0.1}
           />
         </mesh>
-        <Html position={[0, 3.5, 0]} center distanceFactor={22}>
+        <Html position={[0, 3.5, 0]} center distanceFactor={22} zIndexRange={[10, 0]}>
           <button
             onClick={() => onSelectZone("RESTAURANT")}
             className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg border border-[#d4a359]/50 whitespace-nowrap"
@@ -395,7 +395,7 @@ export default function ResortScene({
 
         <FairyLights active={isNight || gardenLayout !== "EMPTY"} />
 
-        <Html position={[0, 4.4, 0]} center distanceFactor={22}>
+        <Html position={[0, 4.4, 0]} center distanceFactor={22} zIndexRange={[10, 0]}>
           <button
             onClick={() => onSelectZone("GARDEN")}
             className="rounded-full bg-[#b85d3b]/95 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg backdrop-blur border border-[#d4a359]/60 whitespace-nowrap"
@@ -429,7 +429,7 @@ export default function ResortScene({
             emissiveIntensity={isNight ? 1.1 : 0.08}
           />
         </mesh>
-        <Html position={[0, 4.4, 0]} center distanceFactor={22}>
+        <Html position={[0, 4.4, 0]} center distanceFactor={22} zIndexRange={[10, 0]}>
           <button
             onClick={() => onSelectZone("BANQUET")}
             className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg border border-[#d4a359]/50 whitespace-nowrap"

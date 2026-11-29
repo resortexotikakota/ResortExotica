@@ -89,7 +89,7 @@ export default function ResortCanvas() {
 
   return (
     <div className="space-y-3 md:space-y-0">
-    <div className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-[#0f2e24] shadow-2xl md:h-[640px]">
+    <div className="relative isolate h-[460px] w-full overflow-hidden rounded-3xl border border-[#d4a359]/30 bg-[#0f2e24] shadow-2xl md:h-[640px]">
       <ThreeCanvas
         activeZone={activeZone}
         mood={mood}
