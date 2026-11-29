@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BedDouble, Utensils, Sparkles, Dumbbell, Star, ArrowRight, Check } from "lucide-react";
+import { BedDouble, Utensils, Sparkles, Car, Star, ArrowRight, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ResortCanvas from "@/components/three/ResortCanvas";
@@ -78,9 +78,9 @@ export default function HomePage() {
               href: "/book?tab=table",
             },
             {
-              icon: Dumbbell,
-              title: "24-Hr Gym & Concierge",
-              desc: "Fitness center, laundry, free parking & Kota Junction pickup.",
+              icon: Car,
+              title: "Banquet & Kota Concierge",
+              desc: "AC Banquet Hall, free parking, laundry & Kota Junction pickup.",
               href: "/track",
             },
           ].map(({ icon: Icon, title, desc, href }) => (

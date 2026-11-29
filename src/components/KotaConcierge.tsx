@@ -14,12 +14,22 @@ export default function KotaConcierge() {
             Minutes from Kota&apos;s Coaching Hubs & Heritage Sites
           </h2>
         </div>
-        <Link
-          href="/book?tab=room&addon=KOTA_PICKUP"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#0f2e24] px-4 py-2.5 text-xs font-bold text-[#fbf8f3] hover:bg-[#1b4335]"
-        >
-          <Car className="h-4 w-4 text-[#d4a359]" /> Book Stay + Station Pickup
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Resort+Exotika+Kunadi+Bundi+Road+Kota+Rajasthan"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#0f2e24]/25 bg-white px-4 py-2.5 text-xs font-bold text-[#0f2e24] hover:border-[#d4a359]"
+          >
+            <MapPin className="h-4 w-4 text-[#b85d3b]" /> Open in Google Maps
+          </a>
+          <Link
+            href="/book?tab=room&addon=KOTA_PICKUP"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0f2e24] px-4 py-2.5 text-xs font-bold text-[#fbf8f3] hover:bg-[#1b4335]"
+          >
+            <Car className="h-4 w-4 text-[#d4a359]" /> Book Stay + Station Pickup
+          </Link>
+        </div>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

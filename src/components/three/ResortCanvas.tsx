@@ -67,11 +67,11 @@ const ZONE_DETAILS: Record<
     ctaLabel: "Hold Date / Estimate Event",
     ctaHref: "/book?tab=event",
   },
-  GYM: {
-    title: "24-Hour Fitness Center & Wellness",
-    subtitle: "Complimentary access for all in-house resort guests.",
-    ctaLabel: "Explore Stays",
-    ctaHref: "/book?tab=room",
+  BANQUET: {
+    title: "Exotika AC Banquet Hall",
+    subtitle: "Fully air-conditioned celebration hall connected to the Marriage Garden for receptions & sangeet.",
+    ctaLabel: "Book Banquet / Event",
+    ctaHref: "/book?tab=event",
   },
 };
 
@@ -98,8 +98,8 @@ export default function ResortCanvas() {
             ["OVERVIEW", "Overview"],
             ["ROOMS", "50 Rooms"],
             ["GARDEN", "Marriage Garden"],
+            ["BANQUET", "Banquet Hall"],
             ["RESTAURANT", "Restaurant"],
-            ["GYM", "24h Gym"],
           ] as [ZoneId, string][]
         ).map(([id, label]) => (
           <button

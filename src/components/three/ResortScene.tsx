@@ -5,7 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Stars, Float, Html, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
-export type ZoneId = "OVERVIEW" | "ROOMS" | "RESTAURANT" | "GARDEN" | "GYM";
+export type ZoneId = "OVERVIEW" | "ROOMS" | "RESTAURANT" | "GARDEN" | "BANQUET";
 export type MoodId = "DAY" | "SUNSET" | "NIGHT";
 export type GardenLayoutId = "EMPTY" | "MANDAP" | "RECEPTION" | "SEMINAR";
 
@@ -21,7 +21,7 @@ const ZONE_CAMERAS: Record<ZoneId, { pos: [number, number, number]; target: [num
   ROOMS: { pos: [-13, 6.5, 13], target: [-6.5, 2.8, -4.5] },
   RESTAURANT: { pos: [12, 4.8, 12], target: [7, 1.2, 4.5] },
   GARDEN: { pos: [5.5, 7.5, 14], target: [5.5, 1, -6.5] },
-  GYM: { pos: [-14, 5, -13], target: [-9.5, 1.4, -10.5] },
+  BANQUET: { pos: [-14, 5.5, -14], target: [-9.5, 1.6, -10.5] },
 };
 
 function CameraRig({ activeZone }: { activeZone: ZoneId }) {
@@ -486,37 +486,39 @@ export default function ResortScene({
         </Html>
       </group>
 
-      {/* 24-HR FITNESS CENTER PAVILION */}
+      {/* EXOTIKA AC BANQUET HALL */}
       <group
         position={[-9.5, 0, -10.5]}
         onClick={(e) => {
           e.stopPropagation();
-          onSelectZone("GYM");
+          onSelectZone("BANQUET");
         }}
       >
-        <mesh position={[0, 1.3, 0]} castShadow receiveShadow>
-          <boxGeometry args={[4.6, 2.6, 3.6]} />
-          <meshStandardMaterial color="#e6dac8" roughness={0.7} />
+        <mesh position={[0, 1.7, 0]} castShadow receiveShadow>
+          <boxGeometry args={[6.4, 3.4, 4.4]} />
+          <meshStandardMaterial color="#f2e6d5" roughness={0.65} />
         </mesh>
-        <mesh position={[0, 2.75, 0]}>
-          <boxGeometry args={[4.9, 0.25, 3.9]} />
-          <meshStandardMaterial color="#0f2e24" />
+        <mesh position={[0, 3.55, 0]} castShadow>
+          <boxGeometry args={[6.8, 0.35, 4.8]} />
+          <meshStandardMaterial color="#b85d3b" />
         </mesh>
-        {/* Glass window showing gym equipment */}
-        <mesh position={[0, 1.3, 1.82]}>
-          <boxGeometry args={[3.6, 1.7, 0.08]} />
+        <ChhatriDome position={[0, 3.72, 0]} />
+        {/* Grand Arched Glass Doors */}
+        <mesh position={[0, 1.4, 2.24]}>
+          <boxGeometry args={[3.8, 2.2, 0.1]} />
           <meshStandardMaterial
-            color="#1e3a34"
-            emissive={isNight ? "#6ee7b7" : "#111"}
-            emissiveIntensity={isNight ? 0.35 : 0.05}
+            color="#2c3e3a"
+            emissive={isNight ? "#ffd27d" : "#222"}
+            emissiveIntensity={isNight ? 1.1 : 0.08}
           />
         </mesh>
-        <Html position={[0, 3.4, 0]} center distanceFactor={22}>
+        {isNight && <pointLight position={[0, 2.4, 2.8]} intensity={6} distance={8} color="#ffd27d" />}
+        <Html position={[0, 5.2, 0]} center distanceFactor={22}>
           <button
-            onClick={() => onSelectZone("GYM")}
-            className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg border border-[#d4a359]/40 whitespace-nowrap"
+            onClick={() => onSelectZone("BANQUET")}
+            className="rounded-full bg-[#0f2e24]/90 px-3 py-1 text-xs font-semibold text-[#fbf8f3] shadow-lg border border-[#d4a359]/50 whitespace-nowrap"
           >
-            24-hr Fitness Center
+            Exotika AC Banquet Hall
           </button>
         </Html>
       </group>

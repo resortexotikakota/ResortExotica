@@ -51,7 +51,7 @@ export const ROOM_CATEGORIES: Record<
     floorRange: "Floor 3 (301–315 · 15 Rooms)",
     description:
       "Our signature suite offering generous living space, premium furnishings, and priority hospitality for bridal families & VIP stays.",
-    amenities: ["King + Lounge Seating", "Premium Bath Amenities", "Mini Fridge", "24-hr Gym Access"],
+    amenities: ["King + Lounge Seating", "Premium Bath Amenities", "Mini Fridge", "Banquet & Garden Priority"],
   },
 };
 
@@ -97,8 +97,8 @@ export const EVENT_PACKAGES: Record<
 };
 
 export const KOTA_LANDMARKS = [
-  { name: "Allen Coaching Institute (Kunadi)", distance: "0.8 km", driveTime: "3 mins", note: "Walkable / e-rickshaw" },
-  { name: "Chambal River Front", distance: "2.4 km", driveTime: "8 mins", note: "Evening heritage promenade" },
-  { name: "Kota Junction Railway Station", distance: "5.2 km", driveTime: "14 mins", note: "Resort cab pickup available" },
-  { name: "Jal Mandir & Kishore Sagar", distance: "6.1 km", driveTime: "16 mins", note: "Scenic lakefront landmark" },
+  { name: "Allen Coaching (Landmark City, Kunadi)", distance: "0.5 km", driveTime: "2 mins", note: "Walkable / right in Kunadi" },
+  { name: "Chambal River Front", distance: "1.7 km", driveTime: "5 mins", note: "West Bank heritage promenade" },
+  { name: "Seven Wonders Park & Kishore Sagar", distance: "6.2 km", driveTime: "16 mins", note: "Scenic lakefront landmark" },
+  { name: "Kota Junction Railway Station", distance: "6.8 km", driveTime: "18–20 mins", note: "Resort cab pickup available" },
 ] as const;
