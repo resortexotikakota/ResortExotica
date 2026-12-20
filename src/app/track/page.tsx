@@ -2,10 +2,9 @@
 
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Send, Clock, CheckCircle2, AlertCircle, Sparkles, CreditCard } from "lucide-react";
+import { Search, Send, Clock, CheckCircle2, AlertCircle, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PaymentModal from "@/components/PaymentModal";
 
 interface TrackResponse {
   type: "ROOM" | "EVENT" | "TABLE";
@@ -31,7 +30,6 @@ function TrackPageInner() {
   const [reqType, setReqType] = useState("ROOM_SERVICE");
   const [reqDetails, setReqDetails] = useState("");
   const [reqSending, setReqSending] = useState(false);
-  const [showPayModal, setShowPayModal] = useState(false);
 
   const lookup = useCallback(async (r: string, p: string) => {
     if (!r || !p) return;
@@ -191,18 +189,13 @@ function TrackPageInner() {
                     .join(", ")}
                 </div>
                 <div>
-                  <span className="block text-xs text-white/60">Total / Paid</span>
-                  ₹{Number(result.booking.totalAmount).toLocaleString("en-IN")} (Paid ₹
-                  {Number(result.booking.depositAmount).toLocaleString("en-IN")})
-                  {Number(result.booking.totalAmount) > Number(result.booking.depositAmount) && (
-                    <button
-                      type="button"
-                      onClick={() => setShowPayModal(true)}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[#d4a359] px-3 py-1.5 text-xs font-bold text-[#0f2e24] hover:bg-[#e3b56b]"
-                    >
-                      <CreditCard className="h-3.5 w-3.5" /> Pay Balance Online
-                    </button>
-                  )}
+                  <span className="block text-xs text-white/60">Total (incl. 12% GST)</span>
+                  ₹{Number(result.booking.totalAmount).toLocaleString("en-IN")}
+                  <span className="mt-1 block text-xs text-[#d4a359]">
+                    {Number(result.booking.depositAmount) > 0
+                      ? `Advance Paid: ₹${Number(result.booking.depositAmount).toLocaleString("en-IN")} · Pay balance at hotel`
+                      : "Pay directly at hotel reception on arrival"}
+                  </span>
                 </div>
               </div>
             )}
@@ -296,19 +289,6 @@ function TrackPageInner() {
             </div>
           </div>
         </div>
-      )}
-
-      {showPayModal && result && result.type === "ROOM" && (
-        <PaymentModal
-          bookingRef={String(result.booking.referenceCode)}
-          totalAmount={Number(result.booking.totalAmount)}
-          depositAmount={Number(result.booking.depositAmount)}
-          onClose={() => setShowPayModal(false)}
-          onSuccess={async () => {
-            setShowPayModal(false);
-            await lookup(refCode, phone);
-          }}
-        />
       )}
     </div>
   );

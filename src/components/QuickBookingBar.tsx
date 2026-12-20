@@ -59,7 +59,7 @@ export default function QuickBookingBar() {
           </button>
         </div>
         <span className="text-xs font-medium text-[#545b56]">
-          Instant digital pass · Pay via UPI / Card
+          Instant digital pass · Pay at Hotel on Arrival
         </span>
       </div>
 

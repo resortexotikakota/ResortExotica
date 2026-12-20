@@ -2,11 +2,10 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { BedDouble, Sparkles, Utensils, AlertCircle, CheckCircle2, CreditCard } from "lucide-react";
+import { BedDouble, Sparkles, Utensils, AlertCircle, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DigitalPassCard from "@/components/DigitalPassCard";
-import PaymentModal from "@/components/PaymentModal";
 import {
   EVENT_PACKAGES,
   MEAL_PLAN_RATES,
@@ -60,8 +59,6 @@ function BookingEngineInner() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [pass, setPass] = useState<PassResult | null>(null);
-  const [roomPay, setRoomPay] = useState<{ totalAmount: number; depositAmount: number; receiptId?: string } | null>(null);
-  const [showPayModal, setShowPayModal] = useState(false);
 
   // Room form
   const [category, setCategory] = useState<RoomCategoryKey>(initialCategory);
@@ -158,13 +155,9 @@ function BookingEngineInner() {
         guestName: data.booking.guestName,
         phone: data.booking.guestPhone,
         subtitle: `Rooms: ${assigned || "Assigned"} · ${checkIn} to ${checkOut} (${nights} nights)`,
-        amountLabel: `Total: ₹${data.booking.totalAmount.toLocaleString("en-IN")} · Paid: ₹${data.booking.depositAmount.toLocaleString("en-IN")}`,
+        amountLabel: `Total (incl. 12% GST): ₹${data.booking.totalAmount.toLocaleString("en-IN")} · Pay at Hotel`,
         startDate: new Date(checkIn),
         endDate: new Date(checkOut),
-      });
-      setRoomPay({
-        totalAmount: data.booking.totalAmount,
-        depositAmount: data.booking.depositAmount,
       });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to book room");
@@ -269,58 +262,21 @@ function BookingEngineInner() {
       {pass && (
         <div className="mb-8 space-y-4">
           <DigitalPassCard {...pass} />
-          {roomPay && roomPay.totalAmount > roomPay.depositAmount && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#d4a359] bg-white p-4 shadow-sm">
-              <div>
-                <div className="text-sm font-bold text-[#0f2e24]">
-                  Pay Online via UPI, Card or NetBanking
-                </div>
-                <div className="text-xs text-[#545b56]">
-                  Balance due: ₹{(roomPay.totalAmount - roomPay.depositAmount).toLocaleString("en-IN")} (pay 25% advance or full amount now)
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowPayModal(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0f2e24] px-5 py-2.5 text-xs font-bold text-[#fbf8f3] hover:bg-[#1b4335]"
-              >
-                <CreditCard className="h-4 w-4 text-[#d4a359]" /> Pay Now
-              </button>
+          <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+            <div>
+              <strong>No online payment required.</strong> Please show your booking pass{" "}
+              <span className="font-mono font-bold">{pass.referenceCode}</span> at the Resort Exotika
+              reception desk and pay directly at the hotel during check-in.
             </div>
-          )}
-          {roomPay?.receiptId && (
-            <div className="flex items-center gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-900">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-              Payment received! Receipt: {roomPay.receiptId} · Paid ₹{roomPay.depositAmount.toLocaleString("en-IN")}
-            </div>
-          )}
+          </div>
           <button
-            onClick={() => {
-              setPass(null);
-              setRoomPay(null);
-            }}
+            onClick={() => setPass(null)}
             className="text-xs font-bold text-[#0f2e24] underline"
           >
             + Make another booking
           </button>
         </div>
-      )}
-
-      {showPayModal && pass && roomPay && (
-        <PaymentModal
-          bookingRef={pass.referenceCode}
-          totalAmount={roomPay.totalAmount}
-          depositAmount={roomPay.depositAmount}
-          onClose={() => setShowPayModal(false)}
-          onSuccess={(newDeposit, receiptId) => {
-            setShowPayModal(false);
-            setRoomPay({ ...roomPay, depositAmount: newDeposit, receiptId });
-            setPass({
-              ...pass,
-              amountLabel: `Total: ₹${roomPay.totalAmount.toLocaleString("en-IN")} · Paid: ₹${newDeposit.toLocaleString("en-IN")}`,
-            });
-          }}
-        />
       )}
 
       {!pass && (
@@ -521,7 +477,7 @@ function BookingEngineInner() {
                       <span>GST (12%)</span>
                       <span>₹{roomBreakdown.gstAmount.toLocaleString("en-IN")}</span>
                     </div>
-                    <div className="pt-1 text-[#fbf8f3]/70">Grand Total (incl. GST)</div>
+                    <div className="pt-1 text-[#fbf8f3]/70">Grand Total (incl. GST) · Pay at Hotel</div>
                     <div className="font-serif-display text-3xl font-bold text-white">
                       ₹{roomBreakdown.total.toLocaleString("en-IN")}
                     </div>
@@ -533,7 +489,7 @@ function BookingEngineInner() {
                   disabled={submitting}
                   className="mt-6 w-full rounded-xl bg-[#d4a359] py-3 text-sm font-bold text-[#0f2e24] transition hover:bg-[#e3b56b] disabled:opacity-50"
                 >
-                  {submitting ? "Confirming…" : "Confirm & Get Digital Pass"}
+                  {submitting ? "Confirming…" : "Reserve Now · Pay at Hotel"}
                 </button>
               </div>
             </form>

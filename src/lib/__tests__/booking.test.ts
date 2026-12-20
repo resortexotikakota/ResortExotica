@@ -8,7 +8,6 @@ import {
 } from "../booking";
 import { signAdminToken, verifyAdminToken } from "../auth";
 import { buildIcsContent } from "../ics";
-import { computePaymentAmount, verifyRazorpaySignature } from "../payments";
 
 describe("booking utilities", () => {
   it("detects overlapping date ranges while allowing touching checkout/checkin", () => {
@@ -61,22 +60,5 @@ describe("ics generator", () => {
     expect(ics).toContain("BEGIN:VCALENDAR");
     expect(ics).toContain("UID:EXO-1001@resortexotika.in");
     expect(ics).toContain("END:VCALENDAR");
-  });
-});
-
-describe("payment utilities", () => {
-  it("computes 25% advance and remaining full balance", () => {
-    expect(computePaymentAmount(10000, 0, "ADVANCE_25")).toBe(2500);
-    expect(computePaymentAmount(10000, 2500, "FULL_100")).toBe(7500);
-    expect(computePaymentAmount(10000, 10000, "FULL_100")).toBe(0);
-  });
-
-  it("verifies Razorpay HMAC-SHA256 signature", async () => {
-    const crypto = await import("crypto");
-    const secret = "rzp_test_secret";
-    const sig = crypto.createHmac("sha256", secret).update("order_1|pay_1").digest("hex");
-    expect(verifyRazorpaySignature("order_1", "pay_1", sig, secret)).toBe(true);
-    const tampered = (sig[0] === "0" ? "1" : "0") + sig.slice(1);
-    expect(verifyRazorpaySignature("order_1", "pay_1", tampered, secret)).toBe(false);
   });
 });
