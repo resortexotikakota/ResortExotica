@@ -116,7 +116,7 @@ export default function PhotoGallery() {
         </div>
       </div>
 
-      <div className="grid auto-rows-[210px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-flow-dense auto-rows-[210px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {visible.map((item, idx) => {
           const spanClass =
             item.orientation === "portrait"

@@ -29,14 +29,14 @@ export default function HomePage() {
 
       {/* Full-Bleed Architectural Hero */}
       <section className="relative overflow-hidden bg-[#0f2e24]">
-        <div className="relative mx-auto min-h-[540px] max-w-7xl sm:min-h-[600px]">
-          <img
-            src="/images/real/hotel-exotika.jpeg"
-            alt="Resort Exotika, Kunadi, Kota"
-            className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.82] contrast-[1.06]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#091c15] via-[#091c15]/55 to-[#091c15]/25" />
+        <img
+          src="/images/real/hotel-exotika.jpeg"
+          alt="Resort Exotika, Kunadi, Kota"
+          className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.82] contrast-[1.06]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#091c15] via-[#091c15]/55 to-[#091c15]/25" />
 
+        <div className="relative mx-auto min-h-[540px] max-w-7xl sm:min-h-[600px]">
           <div className="animate-hero-enter relative z-10 flex min-h-[540px] flex-col justify-end px-4 pb-20 pt-16 sm:min-h-[600px] sm:px-6 sm:pb-24">
             <div className="max-w-2xl">
               <a
