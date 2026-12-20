@@ -8,8 +8,8 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const navItems = [
-    { href: "/", label: "3D Explorer", icon: Compass },
-    { href: "/book", label: "Book Everything", icon: CalendarCheck },
+    { href: "/", label: "Home", icon: Compass },
+    { href: "/book", label: "Book Now", icon: CalendarCheck },
     { href: "/track", label: "Track Pass", icon: Search },
     { href: "/admin", label: "Staff Hub", icon: ShieldCheck },
   ];

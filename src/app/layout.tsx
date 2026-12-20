@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Resort Exotika, Kota | 50 Rooms & Grand Marriage Garden",
     description:
-      "50 rooms starting ₹1,200 to ₹4,000 + GST. Best for hotel stays and marriage parties in Kota.",
+      "50 AC rooms starting ₹1,200 to ₹4,000 + GST. Best for hotel stays and marriage parties in Kota.",
     images: ["/images/real/hotel-exotika.jpeg"],
     type: "website",
   },

@@ -48,6 +48,8 @@ function todayStr(offsetDays = 0): string {
 function BookingEngineInner() {
   const searchParams = useSearchParams();
   const initialTab = (searchParams.get("tab") as TabType) || "room";
+  const initialCheckIn = searchParams.get("checkIn") || todayStr(1);
+  const initialCheckOut = searchParams.get("checkOut") || todayStr(3);
   const initialCategory = (searchParams.get("category") as RoomCategoryKey) || "DELUXE";
   const initialTier = (searchParams.get("tier") as EventPackageKey) || "ROYAL_MARIGOLD";
   const initialGuests = Number(searchParams.get("guests")) || 250;
@@ -63,8 +65,8 @@ function BookingEngineInner() {
 
   // Room form
   const [category, setCategory] = useState<RoomCategoryKey>(initialCategory);
-  const [checkIn, setCheckIn] = useState(todayStr(1));
-  const [checkOut, setCheckOut] = useState(todayStr(3));
+  const [checkIn, setCheckIn] = useState(initialCheckIn);
+  const [checkOut, setCheckOut] = useState(initialCheckOut);
   const [roomsCount, setRoomsCount] = useState(1);
   const [guestsCount, setGuestsCount] = useState(2);
   const [mealPlan, setMealPlan] = useState<MealPlanKey>("BREAKFAST");
@@ -569,7 +571,7 @@ function BookingEngineInner() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-bold uppercase text-[#545b56]">3D Lawn Preset</label>
+                    <label className="text-xs font-bold uppercase text-[#545b56]">Lawn Setup</label>
                     <select
                       value={layoutPreset}
                       onChange={(e) => setLayoutPreset(e.target.value)}
